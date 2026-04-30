@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(to right, #ffecd2, #fcb69f);
+    overflow: hidden;
+    text-align: center;
+    font-family: Arial;
+}
+
+h1 {
+    margin-top: 40px;
+    color: purple;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎂 Happy Birthday Dear Friend 🎉</h1>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// Resize canvas properly
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+// ⭐ Stars
+let stars = [];
+for (let i = 0; i < 80; i++) {
+    stars.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight
+    });
+}
+
+// Drawing functions
+function drawStar(x, y) {
+    ctx.fillStyle = "yellow";
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+function drawBalloon(x, y, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x, y + 20);
+    ctx.lineTo(x, y + 60);
+    ctx.stroke();
+}
+
+function drawFace(x, y) {
+    ctx.fillStyle = "orange";
+    ctx.beginPath();
+    ctx.arc(x, y, 25, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.arc(x - 8, y - 5, 3, 0, Math.PI * 2);
+    ctx.arc(x + 8, y - 5, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x, y + 5, 10, 0, Math.PI);
+    ctx.stroke();
+}
+
+// Animation loop
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // stars
+    stars.forEach(s => {
+        drawStar(s.x, s.y);
+        s.y += 0.3;
+        if (s.y > canvas.height) s.y = 0;
+    });
+
+    // balloons
+    drawBalloon(100, 300, "pink");
+    drawBalloon(300, 350, "blue");
+    drawBalloon(500, 320, "green");
+
+    // cartoon faces
+    drawFace(700, 200);
+    drawFace(900, 300);
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
